@@ -19,7 +19,6 @@ import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.service.ClinicService;
-import org.springframework.samples.petclinic.service.PetFormValidator;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.util.StringUtils;
@@ -42,9 +41,11 @@ class PetController {
 
     private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
     private final ClinicService service;
+    private final PetFormValidator petFormValidator;
 
-    public PetController(ClinicService service) {
+    public PetController(ClinicService service, PetFormValidator petFormValidator) {
         this.service = service;
+        this.petFormValidator = petFormValidator;
     }
 
     @ModelAttribute("types")
@@ -64,7 +65,7 @@ class PetController {
 
     @InitBinder("petForm")
     public void initpetFormBinder(WebDataBinder dataBinder) {
-        dataBinder.setValidator(new PetFormValidator());
+        dataBinder.setValidator(this.petFormValidator);
     }
 
     @GetMapping("/pets/new")
